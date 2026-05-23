@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ứng dụng hiển thị thời gian thực và lưu vết thời gian vào cơ sở dữ liệu" />
+  <title>Time Logger — Ghi nhận thời gian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <main class="container" id="main-container">
+
+    <!-- Clock card -->
+    <section class="clock-card" id="clock-card">
+      <p class="clock-card__label">Thời gian hiện tại</p>
+
+      <div class="clock" id="clock" aria-live="polite">
+        <span class="clock__segment" id="hours">00</span>
+        <span class="clock__colon" id="colon-1">:</span>
+        <span class="clock__segment" id="minutes">00</span>
+        <span class="clock__colon" id="colon-2">:</span>
+        <span class="clock__segment" id="seconds">00</span>
+      </div>
+
+      <p class="clock-card__date" id="current-date"></p>
+
+      <div class="name-input-group" id="name-input-group">
+        <label class="name-input__label" for="input-name">
+          <svg class="name-input__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Họ và tên
+        </label>
+        <input
+          type="text"
+          class="name-input"
+          id="input-name"
+          placeholder="Nhập họ tên của bạn..."
+          maxlength="100"
+          autocomplete="name"
+        />
+      </div>
+
+      <button class="btn-log" id="btn-log" type="button">
+        <svg class="btn-log__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Ghi nhận thời gian
+      </button>
+    </section>
+
+    <!-- Recent logs -->
+    <section class="logs-card" id="logs-card">
+      <h2 class="logs-card__title">
+        <svg class="logs-card__title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Lịch sử ghi nhận
+      </h2>
+      <ul class="logs-list" id="logs-list">
+        <!-- Populated by JS -->
+      </ul>
+      <p class="logs-card__empty" id="logs-empty">Chưa có bản ghi nào.</p>
+    </section>
+
+  </main>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
